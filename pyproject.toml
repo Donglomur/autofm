@@ -1,0 +1,24 @@
+[project]
+name = "autofm"
+version = "0.1.0"
+description = "An agentic harness for building foundation models from pretrained parts"
+license = "MIT"
+requires-python = ">=3.12"
+# Everything the harness and its tool server import, and what the lab's donors' own code needs at load time:
+#   mcp            the tool server (autofm/mcp_server.py imports mcp.server.mcpserver, mcp 2.x)
+#   einops         remote code of DNABERT-2 and other trust_remote_code donors
+#   sentencepiece, protobuf   SentencePiece/T5/HuBERT-style tokenizers and processors
+#   timm, torchvision         timm-based vision donors (timm pulls a torchvision matching torch)
+dependencies = ["torch", "numpy", "pandas", "scikit-learn", "scipy", "transformers>=4.56,<5", "safetensors",
+                "huggingface_hub", "psutil", "mcp>=2.3,<3", "einops", "sentencepiece", "protobuf", "timm",
+                "torchvision"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["autofm", "autofm.tools"]
+
+[tool.setuptools.package-data]
+autofm = ["SCIENTIST.md"]
